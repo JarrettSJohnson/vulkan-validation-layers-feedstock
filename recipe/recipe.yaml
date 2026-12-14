@@ -2,18 +2,18 @@ schema_version: 1
 
 context:
   name: vulkan-validation-layers
-  version: "1.4.357.0"
+  version: "1.4.363.1"
 
 package:
-  name: ${{ name }}
+  name: vulkan-validation-layers
   version: ${{ version }}
 
 source:
   url: https://github.com/KhronosGroup/Vulkan-ValidationLayers/archive/refs/tags/vulkan-sdk-${{ version }}.tar.gz
-  sha256: 73180b11992a3554e97ebc18e6bf2b45ff9790ded9d87fc526c7bab865d1303f
+  sha256: e79809a172639518c4a3a0703ec16dfc41f95a3c15e3f390745c51c326819790
 
 build:
-  number: 1
+  number: 0
 
 requirements:
   build:
@@ -22,7 +22,7 @@ requirements:
     - ${{ compiler("cxx") }}
     - ${{ stdlib("c") }}
     - python *
-    - pkg-config
+    - pkgconf
   host:
     - if: linux
       then:
